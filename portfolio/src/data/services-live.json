@@ -1,6 +1,6 @@
 {
   "owner": "Ameen-K-Nejeeb",
-  "synced_at": "2026-12-21T08:22:40.489Z",
+  "synced_at": "2026-12-21T08:32:27.832Z",
   "count": 10,
   "profile": {
     "login": "Ameen-K-Nejeeb",
@@ -14,7 +14,7 @@
       2025,
       2026
     ],
-    "total_contributions": 651,
+    "total_contributions": 652,
     "contribution_source": "github-graphql",
     "contributions_by_year": [
       {
@@ -31,7 +31,7 @@
       },
       {
         "year": 2026,
-        "contributions": 198
+        "contributions": 199
       }
     ]
   },
@@ -43,6 +43,7 @@
       "s_desc": "FRIDAY RETREATS is a full-stack travel and hospitality management platform designed to simplify travel bookings, hotel reservations, and customer experiences.  The platform connects travelers with curated travel packages and accommodation options while providing dedicated dashboards for customers",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/FR-Website",
       "live_url": "https://fridayretreats.com",
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
@@ -70,6 +71,7 @@
       "s_desc": "Full-stack multi-vendor e-commerce platform built with Django, PostgreSQL (Neon), and React. Features a Vendor Studio for product and variant management, Razorpay checkout, user order tracking, and profile reviews.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/OrnaStyle",
       "live_url": null,
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
@@ -95,6 +97,7 @@
       "s_desc": "",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/e-commerce",
       "live_url": null,
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
@@ -124,6 +127,7 @@
       "s_desc": "OLX Project 2 | React + Firebase  A full-stack OLX-inspired marketplace application built with React.js and Firebase, allowing users to buy and sell products through a simple and user-friendly platform.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/OLX-Project-2",
       "live_url": null,
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
@@ -151,6 +155,7 @@
       "s_desc": "Custom full-stack Point-of-Sale (POS) and billing web app built for The Mist Point , featuring a React counter calculator, persistent live order settlement, Cash/UPI checkout, and a Django REST API backend.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/The-Mist-Point",
       "live_url": "https://the-mist-point.vercel.app",
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
@@ -180,6 +185,7 @@
       "s_desc": "A backend-focused Gym Management System built with Python, Django, and Django REST Framework (DRF), designed to manage gym memberships, users, payments, and subscription tracking through secure REST APIs.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/Gym_management_DRF",
       "live_url": null,
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
@@ -203,6 +209,7 @@
       "s_desc": "A full-stack blog application built with React and Django, allowing users to create, read, update, and delete blog posts with secure authentication and a user-friendly interface.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/Blog-React-App",
       "live_url": null,
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
@@ -230,6 +237,7 @@
       "s_desc": "LearnLoop is a social learning platform built with Python Django , HTML , CSS and JavaScript. The application allows users to ask questions and chat with others, fostering an open learning environment where everyone can see and respond to messages. It promotes collaborative learning by enabling knowledge sharing through real-time interactions.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/LearnLoop",
       "live_url": null,
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 1,
@@ -259,12 +267,13 @@
       "s_desc": "A dynamic personal portfolio website built with React. It showcases my skills, projects, and achievements in web development and machine learning. The website is designed to present a professional and interactive layout, providing visitors with a comprehensive view of my work and expertise.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/portfolio",
       "live_url": "https://ameenknejeeb.in",
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 1,
       "open_issues": 0,
       "default_branch": "main",
-      "pushed_at": "2026-12-21T08:22:08Z",
+      "pushed_at": "2026-12-21T08:31:52Z",
       "updated_at": "2026-12-21T06:19:44Z",
       "created_at": "2024-09-17T07:21:46Z",
       "languages": [
@@ -286,6 +295,7 @@
       "s_desc": "OLX Market — a C2C classifieds marketplace built with React, Redux Toolkit, and Firebase for buying, selling, and managing product listings.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/OLX-Project",
       "live_url": null,
+      "is_private": false,
       "stars": 0,
       "forks": 0,
       "watchers": 0,
