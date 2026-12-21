@@ -7,6 +7,7 @@
     "start": "npm --prefix portfolio run dev"
   },
   "dependencies": {
+    "motion": "^15.0.3",
     "react-anchor-link-smooth-scroll": "^1.0.12"
   },
   "devDependencies": {

@@ -1,37 +1,60 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Footer.css';
 import footer_logo from '../../assets/AMEENn.png';
 import user from '../../assets/user_icon.svg';
 
 const Footer = () => {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
   return (
-    <div className='footer'>
+    <footer className="footer">
       <div className="footer-top">
         <div className="footer-top-left">
-          <img src={footer_logo} alt="Logo" className="footer-logo" />
-          <p>I am a passionate developer from Kerala, India, dedicated to building responsive and powerful web applications.</p>
+          <img src={footer_logo} alt="Ameen K Nejeeb" className="footer-logo" />
+          <p>
+            Full-Stack Developer from Kerala, India, building responsive and
+            reliable web applications.
+          </p>
         </div>
-        <div className="footer-top-right">
+
+        <form className="footer-top-right" onSubmit={handleSubscribe}>
           <div className="footer-email-input">
-            <img src={user} alt="user" />
-            <input type="email" placeholder='Enter your email' />
+            <img src={user} alt="" />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              required
+            />
           </div>
-          <div className="footer-subscribe">Subscribe</div>
-        </div>
+          <button type="submit" className="footer-subscribe">
+            {subscribed ? 'Subscribed' : 'Subscribe'}
+          </button>
+        </form>
       </div>
 
-      <hr className="footer-divider" />
-      
+      <div className="footer-divider" />
+
       <div className="footer-bottom">
-        <div className="footer-bottom-left">© 2026 Ameen K Nejeeb. All rights reserved.</div>
+        <span>© {new Date().getFullYear()} Ameen K Nejeeb. All rights reserved.</span>
         <div className="footer-bottom-right">
-          <p className="footer-link">Terms of Service</p>
-          <p className="footer-link">Privacy Policy</p>
-          <p className="footer-link">Connect with me</p>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
       </div>
-    </div>
-  )
-}
+    </footer>
+  );
+};
 
 export default Footer;

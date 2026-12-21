@@ -1,119 +1,110 @@
-import React, { useState, useEffect } from "react";
-import "./About.css";
+import React, { useEffect, useRef, useState } from 'react';
+import './About.css';
+import theme_pattern from '../../assets/theme_pattern.svg';
+import profile from '../../assets/profilees.svg';
+import Services_Data from '../../assets/services_data';
 
-import theme_pattern from "../../assets/theme_pattern.svg";
-import profile from "../../assets/profilees.svg";
-import Services_Data from "../../assets/services_data";
-
-const About = () => {
-    const [experienceYears, setExperienceYears] = useState(0);
-
-    useEffect(() => {
-        const startYear = 2023;
-        const currentYear = new Date().getFullYear();
-
-        setExperienceYears(Math.max(currentYear - startYear, 0));
-    }, []);
-
-    const totalProjects = Services_Data.length;
-
-    const skills = [
-    { name: "Python, Django & DRF", progress: "w-85" },
-    { name: "React.js & Redux Toolkit", progress: "w-80" },
-    { name: "JavaScript", progress: "w-80" },
-    { name: "Database Management", progress: "w-75" },
-    { name: "Firebase & Firestore", progress: "w-75" },
-    { name: "Git & GitHub", progress: "w-80" },
+const SKILLS = [
+  { name: 'Python, Django & DRF', percent: 88 },
+  { name: 'React.js & Redux Toolkit', percent: 82 },
+  { name: 'JavaScript (ES6+)', percent: 82 },
+  { name: 'PostgreSQL & SQL', percent: 78 },
+  { name: 'Firebase & Supabase', percent: 76 },
+  { name: 'Git, GitHub & Linux', percent: 84 },
 ];
 
-    return (
-        <div id="about" className="about">
-            <div className="about-title">
-                <h1>About Me</h1>
-                <img src={theme_pattern} alt="" />
-            </div>
+const About = () => {
+  const sectionRef = useRef(null);
+  const [inView, setInView] = useState(false);
 
-            <div className="about-section">
-                <div className="about-left">
-                    <img
-                        src={profile}
-                        alt="Profile"
-                        className="floating-img"
-                    />
-                </div>
+  const experienceYears = Math.max(new Date().getFullYear() - 2023, 1);
+  const totalProjects = Services_Data.length;
 
-                <div className="about-right">
-                    <div className="about-para">
-                        <p>
-                            I am Ameen K Nejeeb, a self-driven Full-Stack
-                            Developer passionate about building practical,
-                            user-focused web applications. My primary
-                            technologies include Python, Django, Django REST
-                            Framework, React.js, and JavaScript.
-                        </p>
-
-                        <p>
-                            I started my coding journey during my school years
-                            and have continuously developed my skills through
-                            hands-on projects and structured learning. My
-                            experience includes developing REST APIs,
-                            authentication systems, database-driven
-                            applications, responsive user interfaces, and
-                            role-based platforms.
-                        </p>
-
-                        <p>
-                            I have worked on projects such as LearnLoop,
-                            OLX Marketplace, Blog App, Gym Management API,
-                            and FRIDAY RETREATS. I enjoy solving problems,
-                            learning new technologies, and improving my
-                            development practices through real-world projects.
-                        </p>
-
-                        <p>
-                            My goal is to become a highly skilled software
-                            engineer by strengthening my backend architecture,
-                            frontend development, database design, and
-                            problem-solving abilities.
-                        </p>
-                    </div>
-
-                    <div className="about-skills">
-                        {skills.map((skill, index) => (
-                            <div className="about-skill" key={index}>
-                                <p>{skill.name}</p>
-
-                                <div className="skill-bar">
-                                    <hr className={skill.progress} />
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-
-            <div className="about-achievements">
-                <div className="about-achievement">
-                    <h1>{experienceYears}+</h1>
-                    <p>YEARS LEARNING & BUILDING</p>
-                </div>
-
-                <hr />
-
-                <div className="about-achievement">
-                    <h1>{totalProjects}+</h1>
-                    <p>PROJECTS DEVELOPED</p>
-                </div>
-
-                <hr />
-
-                <div className="about-achievement">
-                    <h1>100%</h1>
-                    <p>COMMITMENT TO LEARNING</p>
-                </div>
-            </div>
-        </div>
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
     );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <section id="about" className="about" ref={sectionRef}>
+      <div className="section-heading">
+        <h1>About Me</h1>
+        <img src={theme_pattern} alt="" />
+      </div>
+
+      <div className={`about-section ${inView ? 'is-visible' : ''}`}>
+        <div className="about-left">
+          <div className="about-img-card">
+            <img src={profile} alt="Ameen K Nejeeb" />
+          </div>
+        </div>
+
+        <div className="about-right">
+          <div className="about-para">
+            <p>
+              I am Ameen K Nejeeb, a Full-Stack Developer focused on building
+              practical, scalable web applications with Python, Django, Django
+              REST Framework, PostgreSQL, React.js, and modern JavaScript.
+            </p>
+            <p>
+              From role-based hospitality platforms like <strong>Friday Retreats</strong>{' '}
+              and multi-vendor commerce builds like <strong>OrnaStyle</strong> to{' '}
+              <strong>OLX Market</strong> and RESTful backend APIs, I enjoy turning
+              complex requirements into clean, fast products.
+            </p>
+          </div>
+
+          <div className="about-skills">
+            {SKILLS.map((skill, idx) => (
+              <div className="about-skill" key={skill.name}>
+                <div className="about-skill-meta">
+                  <span>{skill.name}</span>
+                  <span className="about-skill-pct">{skill.percent}%</span>
+                </div>
+                <div className="skill-bar">
+                  <div
+                    className="skill-fill"
+                    style={{
+                      transform: inView ? `scaleX(${skill.percent / 100})` : 'scaleX(0)',
+                      transitionDelay: `${idx * 0.08}s`,
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="about-achievements">
+        <div className="about-achievement">
+          <h1>{experienceYears}+</h1>
+          <p>YEARS LEARNING &amp; BUILDING</p>
+        </div>
+        <div className="achievement-divider" />
+        <div className="about-achievement">
+          <h1>{totalProjects}+</h1>
+          <p>PROJECTS DEVELOPED</p>
+        </div>
+        <div className="achievement-divider" />
+        <div className="about-achievement">
+          <h1>100%</h1>
+          <p>COMMITMENT TO CRAFT</p>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default About;

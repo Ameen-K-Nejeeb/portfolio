@@ -1,11 +1,125 @@
-*{
-    margin: 0;
-    padding: 0;
-}
- body{
-    height: 100vh;
-    background: #161513;
-    color: white;
-    font-family: 'outfit';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
 
+:root {
+  --bg-obsidian: #070709;
+  --bg-elevated: rgba(18, 18, 24, 0.72);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(218, 124, 37, 0.45);
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-amber: #da7c25;
+  --accent-violet: #b923e1;
+  --gradient-brand: linear-gradient(135deg, #da7c25 0%, #b923e1 100%);
+  --gradient-text: linear-gradient(267deg, #f3a652 0%, #da7c25 45%, #c54cf0 100%);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Subtle fixed ambient glow (GPU-only, zero scroll lag) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(185, 35, 225, 0.09), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(218, 124, 37, 0.07), transparent 42%),
+    radial-gradient(circle at 50% 90%, rgba(185, 35, 225, 0.06), transparent 45%);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.section-heading {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.section-heading h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.section-heading img {
+  position: absolute;
+  bottom: -4px;
+  right: -14px;
+  width: clamp(90px, 14vw, 150px);
+  opacity: 0.7;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.anchor-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Shared GPU-composited keyframes */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

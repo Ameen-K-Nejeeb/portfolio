@@ -8,63 +8,80 @@ const Services = () => {
   const [showAll, setShowAll] = useState(false);
   const displayedServices = showAll ? Services_Data : Services_Data.slice(0, 6);
 
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <div id="services" className="services">
-      <div className="services-title">
+    <section id="services" className="services">
+      <div className="section-heading">
         <h1>My Projects</h1>
-        <img src={theme} alt="theme pattern" />
+        <img src={theme} alt="" />
       </div>
 
       <div className="services-container">
         {displayedServices.map((service, index) => (
-          <div 
-            key={index} 
-            className="services-format card-animate" 
-            style={{animationDelay: `${index * 0.1}s`}}
+          <article
+            key={service.s_no || index}
+            className="services-format"
+            style={{ animationDelay: `${index * 0.07}s` }}
+            onMouseMove={handleMouseMove}
           >
-            {/* Huge Faded Number Watermark */}
             <span className="bg-number">{service.s_no}</span>
-            
-            <h2>{service.s_name}</h2>
-            <p>{service.s_desc}</p>
-            
-            {/* Action Links Container */}
-            <div className="services-actions">
-              
-              {/* View Repository Link */}
-              <div 
-                className="services-readmore" 
-                onClick={() => window.open(service.repo_url || "#", "_blank")}
-              >
-                <span className="repo-text">View Repository</span>
-                <div className="arrow-circle">
-                  <img src={arrow_icon} alt="arrow" />
-                </div>
-              </div>
 
-              {/* Live Demo Link (Conditionally renders if live_url exists) */}
-              {service.live_url && (
-                <div 
-                  className="services-readmore live-link" 
-                  onClick={() => window.open(service.live_url, "_blank")}
-                >
-                  <span className="repo-text live-text">Live Demo</span>
-                  <div className="arrow-circle live-circle">
-                    <img src={arrow_icon} alt="arrow" />
-                  </div>
-                </div>
-              )}
-
+            <div className="service-body">
+              <h2>{service.s_name}</h2>
+              <p>{service.s_desc}</p>
             </div>
-          </div>
+
+            <div className="services-actions">
+              <a
+                href={service.repo_url || '#'}
+                target="_blank"
+                rel="noreferrer"
+                className="project-link"
+              >
+                <span>Repository</span>
+                <span className="arrow-circle">
+                  <img src={arrow_icon} alt="" />
+                </span>
+              </a>
+
+              {service.live_url && (
+                <a
+                  href={service.live_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-link live-link"
+                >
+                  <span>Live Demo</span>
+                  <span className="arrow-circle">
+                    <img src={arrow_icon} alt="" />
+                  </span>
+                </a>
+              )}
+            </div>
+          </article>
         ))}
       </div>
 
-      <div className="myproject-showmore" onClick={() => setShowAll(prev => !prev)}>
-        <p>{showAll ? 'Show Less' : 'Show More'}</p>
-        <img src={arrow_icon} alt="arrow" className={showAll ? "rotate-up" : "rotate-down"} />
-      </div>
-    </div>
+      {Services_Data.length > 6 && (
+        <button
+          type="button"
+          className="myproject-showmore"
+          onClick={() => setShowAll((prev) => !prev)}
+        >
+          <span>{showAll ? 'Show Less' : 'Show More'}</span>
+          <img
+            src={arrow_icon}
+            alt=""
+            className={showAll ? 'rotate-up' : 'rotate-down'}
+          />
+        </button>
+      )}
+    </section>
   );
 };
 

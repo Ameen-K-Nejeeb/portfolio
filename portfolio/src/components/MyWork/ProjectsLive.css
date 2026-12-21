@@ -1,0 +1,142 @@
+.projects-section {
+  margin: 90px 10%;
+  color: #fff;
+}
+
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.projects-header p {
+  color: #b4b4c2;
+  font-size: 14px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  padding: 26px;
+  border-radius: 18px;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(185, 35, 225, 0.14), transparent 45%),
+    rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.35s ease, transform 0.35s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(218, 124, 37, 0.45);
+  transform: translateY(-4px);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.project-metrics {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: #d4d4de;
+  white-space: nowrap;
+}
+
+.project-desc {
+  color: #c5c5d2;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stack-logo {
+  width: 14px;
+  height: 14px;
+  filter: grayscale(100%) brightness(1.1);
+  transition: filter 0.3s ease;
+}
+
+.project-card:hover .stack-logo {
+  filter: grayscale(0%) brightness(1);
+}
+
+.project-links {
+  margin-top: auto;
+  display: flex;
+  gap: 18px;
+}
+
+.project-links a {
+  color: #f3c68f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.live-skills-panel {
+  margin-top: 48px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.live-skill-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 52px;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.live-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #2b2b36;
+  overflow: hidden;
+}
+
+.live-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #da7c25, #b923e1);
+}

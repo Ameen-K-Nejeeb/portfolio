@@ -1,43 +1,43 @@
-import React from "react";
-import "./Hero.css";
-
-import profileimage from "../../../assets/profilee.svg";
-import AnchorLink from "react-anchor-link-smooth-scroll";
+import React from 'react';
+import './Hero.css';
+import profileimage from '../../../assets/profilee.svg';
+import AnchorLink from 'react-anchor-link-smooth-scroll';
 
 const Hero = () => {
-    return (
-        <div id="home" className="hero">
-            <img
-                src={profileimage}
-                alt="Profile"
-                className="hero-img-animate"
-            />
+  return (
+    <section id="home" className="hero">
+      <div className="hero-badge hero-anim">
+        <span className="status-dot" />
+        Available for Full-Stack Engineering Roles
+      </div>
 
-            <h1 className="hero-text-animate">
-                <span>I'm Ameen K Nejeeb,</span> Full-Stack Developer
-            </h1>
+      <div className="hero-avatar-wrap hero-anim delay-1">
+        <div className="hero-avatar-ring" />
+        <img src={profileimage} alt="Ameen K Nejeeb" className="hero-avatar" />
+      </div>
 
-            <p className="hero-text-animate delay-1">
-                "You are the average of the 5 people you hang around."
-            </p>
+      <h1 className="hero-title hero-anim delay-2">
+        I'm <span>Ameen K Nejeeb,</span>
+        <br />
+        Full-Stack Developer
+      </h1>
 
-            <div className="hero-action hero-text-animate delay-2">
-                <div className="hero-connect">
-                    <AnchorLink
-                        className="anchor-link"
-                        offset={50}
-                        href="#contact"
-                    >
-                        Connect with me
-                    </AnchorLink>
-                </div>
+      <p className="hero-subtitle hero-anim delay-3">
+        Architecting reliable Python, Django &amp; React applications with clean APIs,
+        scalable schemas, and refined user interfaces.
+      </p>
 
-                <div className="hero-resume">
-                    My Resume
-                </div>
-            </div>
-        </div>
-    );
+      <div className="hero-action hero-anim delay-4">
+        <AnchorLink className="hero-btn-primary anchor-link" offset={70} href="#contact">
+          Connect with me
+        </AnchorLink>
+
+        <AnchorLink className="hero-btn-secondary anchor-link" offset={70} href="#services">
+          Explore Projects
+        </AnchorLink>
+      </div>
+    </section>
+  );
 };
 
 export default Hero;

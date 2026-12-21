@@ -1,43 +1,89 @@
-import React, { useRef, useState } from 'react'
-import './Navbar.css'
-import ameen from '../../../assets/AMEENn.png'
-import underline from '../../../assets/nav_underline.svg'
+import React, { useState, useEffect } from 'react';
+import './Navbar.css';
+import ameen from '../../../assets/AMEENn.png';
 import AnchorLink from 'react-anchor-link-smooth-scroll';
-import menu_open from '../../../assets/menu_open.svg'
-import menu_close from '../../../assets/menu_close.svg'
+import menu_open from '../../../assets/menu_open.svg';
+import menu_close from '../../../assets/menu_close.svg';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#home', offset: 0 },
+  { id: 'about', label: 'About', href: '#about', offset: 70 },
+  { id: 'services', label: 'Projects', href: '#services', offset: 70 },
+  { id: 'contact', label: 'Contact', href: '#contact', offset: 70 },
+];
 
 const Navbar = () => {
+  const [menu, setMenu] = useState('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const [menu,setMenu] = useState("home");
-  const menuRef = useRef();
-
-  const open_Menu = ()=> {
-    menuRef.current.style.right="0";
-  }
-  const close_Menu = ()=> {
-    menuRef.current.style.right="-850px";
-  }
+  const handleSelect = (id) => {
+    setMenu(id);
+    setMobileOpen(false);
+  };
 
   return (
-    <div className='Navbar'>
-      <img src={ameen} alt="" />
-      <img src={menu_open} onClick={open_Menu} alt=""  className='nav-mob-open' />
+    <header className={`navbar-wrap ${scrolled ? 'is-scrolled' : ''}`}>
+      <nav className="navbar">
+        <AnchorLink href="#home" className="nav-brand" onClick={() => handleSelect('home')}>
+          <img src={ameen} alt="Ameen K Nejeeb" />
+        </AnchorLink>
 
-      <ul ref={menuRef} className="nav-menu">
-        <img src={menu_close} onClick={close_Menu} alt="" className='nav-mob-close' />
-        <li><AnchorLink className='anchor-link'href='#home' ><p onClick={()=>setMenu("home")}>Home</p></AnchorLink>{menu=="home"?<img src={underline} alt='' /> : <></>}</li>
-        <li><AnchorLink className='anchor-link' offset={50} href='#about' ><p onClick={()=>setMenu("about")}>About</p></AnchorLink>{menu=="about"?<img src={underline} alt='' /> : <></>}</li>
-        <li><AnchorLink className='anchor-link' offset={50} href='#services' ><p onClick={()=>setMenu("services")}>Project</p></AnchorLink>{menu=="services"?<img src={underline} alt='' /> : <></>}</li>
-        <li><AnchorLink className='anchor-link' offset={50} href='#contact' ><p onClick={()=>setMenu("contact")}>Contact</p></AnchorLink>{menu=="contact"?<img src={underline} alt='' /> : <></>}</li>
-      </ul>
+        <ul className={`nav-menu ${mobileOpen ? 'open' : ''}`}>
+          <button
+            type="button"
+            className="nav-mob-close"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close menu"
+          >
+            <img src={menu_close} alt="" />
+          </button>
 
+          {NAV_ITEMS.map((item) => (
+            <li key={item.id} className={menu === item.id ? 'active' : ''}>
+              <AnchorLink
+                className="anchor-link"
+                offset={item.offset}
+                href={item.href}
+                onClick={() => handleSelect(item.id)}
+              >
+                {item.label}
+              </AnchorLink>
+              <span className="nav-indicator" />
+            </li>
+          ))}
+        </ul>
 
-    <div className='nav-connect'><AnchorLink className='anchor-link' offset={50} href='#contact' >Connect Me</AnchorLink></div>
+        <AnchorLink
+          className="nav-connect anchor-link"
+          offset={70}
+          href="#contact"
+          onClick={() => handleSelect('contact')}
+        >
+          Let's Talk
+        </AnchorLink>
 
-    </div>
-    
-  )
-}
+        <button
+          type="button"
+          className="nav-mob-open"
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open menu"
+        >
+          <img src={menu_open} alt="" />
+        </button>
+      </nav>
 
-export default Navbar
+      {mobileOpen && (
+        <div className="nav-backdrop" onClick={() => setMobileOpen(false)} />
+      )}
+    </header>
+  );
+};
+
+export default Navbar;

@@ -1,242 +1,162 @@
 .services {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 80px;
-    margin: 80px 170px;
-}
-
-.services-title {
-    position: relative; 
-    transition: transform 0.4s ease;
-}
-
-.services-title:hover {
-    transform: scale(1.05);
-}
-
-.services-title h1 {
-    padding: 0px 30px;
-    font-size: 60px;
-    font-weight: 600;
-}
-
-.services-title img {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    z-index: -1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 100px 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
 }
 
 .services-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 40px;
-    width: 100%;
-    margin-bottom: 40px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
 }
 
-/* --- Premium Card Styling --- */
 .services-format {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 50px 40px;
-    border-radius: 24px;
-    background: rgba(25, 25, 35, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    overflow: hidden;
-    z-index: 1;
-    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 34px 30px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(380px circle at var(--mx) var(--my), rgba(185, 35, 225, 0.14), transparent 45%),
+    var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeInUp 0.7s var(--ease-luxury) forwards;
+  transition: transform 0.35s var(--ease-luxury), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* The Glowing Gradient Border Reveal on Hover */
-.services-format::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 24px;
-    padding: 2px; /* Border thickness */
-    background: linear-gradient(270deg, #DA7C25, #B923E1);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    z-index: -1;
-}
-
-/* Huge Faded Number Watermark */
-.bg-number {
-    position: absolute;
-    top: -20px;
-    right: 10px;
-    font-size: 140px;
-    font-weight: 900;
-    color: rgba(255, 255, 255, 0.03);
-    z-index: -1;
-    transition: all 0.5s ease;
-    user-select: none;
-}
-
-.services-format h2 {
-    font-size: 30px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 15px;
-    transition: color 0.3s ease;
-}
-
-.services-format p {
-    color: #a0a0a0;
-    font-size: 17px;
-    line-height: 28px;
-    margin-bottom: 30px;
-    transition: color 0.3s ease;
-}
-
-/* --- Action Links Area (NEW) --- */
-.services-actions {
-    display: flex;
-    gap: 25px;
-    margin-top: auto;
-    flex-wrap: wrap; /* Keeps them from breaking on small screens */
-}
-
-.services-readmore {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-}
-
-.repo-text {
-    font-size: 17px;
-    font-weight: 600;
-    color: #e0e0e0;
-    transition: all 0.3s ease;
-}
-
-.arrow-circle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    transition: all 0.4s ease;
-}
-
-.arrow-circle img {
-    width: 18px;
-    transition: all 0.4s ease;
-}
-
-/* --- General Card Hover Effects --- */
 .services-format:hover {
-    transform: translateY(-12px);
-    background: rgba(30, 30, 42, 0.8);
-    box-shadow: 0px 20px 40px rgba(185, 35, 225, 0.15);
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
 }
 
-.services-format:hover::before {
-    opacity: 1; /* Reveals the glowing border */
+.bg-number {
+  position: absolute;
+  top: -18px;
+  right: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 112px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.45s var(--ease-luxury), color 0.45s ease;
 }
 
 .services-format:hover .bg-number {
-    color: rgba(255, 255, 255, 0.08);
-    transform: translate(-10px, 10px) scale(1.05);
+  color: rgba(218, 124, 37, 0.08);
+  transform: translate(-6px, 6px);
 }
 
-.services-format:hover h2 {
-    background: linear-gradient(270deg, #DA7C25 -5.09%, #B923E1 102.06%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.service-body h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
 }
 
-.services-format:hover p {
-    color: #d0d0d0;
+.services-format:hover .service-body h2 {
+  background: var(--gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-
-/* --- ISOLATED Button Hover Effects (This fixes your issue!) --- */
-
-/* 1. When hovering over View Repository */
-.services-readmore:hover .repo-text {
-    color: #B923E1;
-    letter-spacing: 1px;
-}
-.services-readmore:hover .arrow-circle {
-    background: linear-gradient(270deg, #DA7C25, #B923E1);
-    transform: translateX(10px);
+.service-body p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
 }
 
-/* 2. When hovering over Live Demo (gives it a distinct orange hue) */
-.services-readmore.live-link:hover .live-text {
-    color: #DA7C25; 
-}
-.services-readmore.live-link:hover .live-circle {
-    background: linear-gradient(270deg, #DA7C25, #B923E1);
+.services-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.25s ease;
+}
 
-/* Show More Button */
+.project-link:hover {
+  color: #f3a652;
+}
+
+.project-link.live-link:hover {
+  color: #d370f5;
+}
+
+.arrow-circle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.3s ease, transform 0.3s var(--ease-luxury);
+}
+
+.arrow-circle img {
+  width: 13px;
+}
+
+.project-link:hover .arrow-circle {
+  background: var(--gradient-brand);
+  transform: translateX(4px);
+}
+
 .myproject-showmore {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    border-radius: 50px;
-    border: 2px solid white;
-    padding: 20px 50px;
-    font-size: 20px;
-    font-weight: 500;
-    margin-bottom: 80px;
-    transition: all 0.4s ease;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-luxury);
 }
 
 .myproject-showmore:hover {
-    background: white;
-    color: #121212;
-    gap: 25px;
-    box-shadow: 0px 10px 20px rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  color: #0a0a0f;
+  transform: translateY(-2px);
 }
 
 .myproject-showmore:hover img {
-    filter: invert(1);
+  filter: invert(1);
 }
 
 .rotate-up {
-    transform: rotate(-90deg);
-    transition: transform 0.3s;
+  transform: rotate(-90deg);
+  transition: transform 0.3s ease;
 }
 
 .rotate-down {
-    transform: rotate(90deg);
-    transition: transform 0.3s;
-}
-
-/* Entrance Animations */
-@keyframes fadeInUp {
-    0% { opacity: 0; transform: translateY(40px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
-.card-animate {
-    animation: fadeInUp 0.8s ease-out forwards;
-    opacity: 0;
-}
-
-/* Responsive Design */
-@media(max-width: 768px) {
-    .services { margin: 50px 30px; gap: 50px; }
-    .services-container { grid-template-columns: 1fr; }
-    .services-format { padding: 40px 30px; }
-    .bg-number { font-size: 100px; right: 5px; top: -10px; }
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
 }
