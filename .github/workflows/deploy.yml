@@ -3,14 +3,12 @@ name: Sync GitHub Data & Deploy
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "portfolio/src/data/github-stats.json"
   schedule:
     - cron: "30 18 * * *" # Runs at 18:30 UTC (Daily ~00:00 IST)
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -22,9 +20,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -35,26 +35,19 @@ jobs:
           GITHUB_LOGIN: Ameen-K-Nejeeb
         run: node portfolio/scripts/sync-github.mjs
 
-      - name: Commit updated stats if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add portfolio/src/data/github-stats.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: sync github portfolio stats"
-            git pull --rebase origin main
-            git push
-          fi
+      - name: Install dependencies
+        run: npm ci
 
-      - run: npm ci
-      - run: npm run build
+      - name: Build Vite app
+        run: npm run build
 
       - name: Ensure CNAME in dist
         run: |
           if [ -f public/CNAME ]; then cp public/CNAME dist/CNAME; fi
           if [ -f portfolio/public/CNAME ]; then cp portfolio/public/CNAME dist/CNAME; fi
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
