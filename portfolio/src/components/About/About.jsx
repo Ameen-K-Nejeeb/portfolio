@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import './About.css';
 import theme_pattern from '../../assets/theme_pattern.svg';
 import profile from '../../assets/profilees.svg';
-import Services_Data from '../../assets/services_data';
+import Services_Data, { Profile_Stats } from '../../assets/services_data';
 
 const SKILLS = [
   { name: 'Python, Django & DRF', percent: 88 },
@@ -17,7 +17,19 @@ const About = () => {
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
-  const experienceYears = Math.max(new Date().getFullYear() - 2023, 1);
+  const contributionsByYear = Array.isArray(Profile_Stats?.contributions_by_year)
+    ? Profile_Stats.contributions_by_year
+    : [];
+
+  const activeYearsCount = contributionsByYear.filter(
+    (entry) => (entry?.contributions ?? 0) > 0
+  ).length;
+
+  const computedYears = Math.max(
+    4,
+    activeYearsCount || Profile_Stats?.years_learning_building || 4
+  );
+
   const totalProjects = Services_Data.length;
 
   useEffect(() => {
@@ -89,15 +101,33 @@ const About = () => {
 
       <div className="about-achievements">
         <div className="about-achievement">
-          <h1>{experienceYears}+</h1>
+          <h1>{computedYears}+</h1>
           <p>YEARS LEARNING &amp; BUILDING</p>
+
+          {/* {contributionsByYear.length > 0 && (
+            <div className="contribution-years">
+              {contributionsByYear.map(({ year, contributions }) => (
+                <span
+                key={year}
+                className={`year-chip ${contributions > 0 ? 'is-active' : ''}`}
+                style={{ marginRight: '10px' }}
+                >
+                {year}
+                </span>
+              ))}
+            </div>
+          )} */}
         </div>
+
         <div className="achievement-divider" />
+
         <div className="about-achievement">
           <h1>{totalProjects}+</h1>
           <p>PROJECTS DEVELOPED</p>
         </div>
+
         <div className="achievement-divider" />
+
         <div className="about-achievement">
           <h1>100%</h1>
           <p>COMMITMENT TO CRAFT</p>

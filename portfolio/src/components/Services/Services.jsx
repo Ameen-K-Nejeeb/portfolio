@@ -22,49 +22,73 @@ const Services = () => {
       </div>
 
       <div className="services-container">
-        {displayedServices.map((service, index) => (
-          <article
-            key={service.s_no || index}
-            className="services-format"
-            style={{ animationDelay: `${index * 0.07}s` }}
-            onMouseMove={handleMouseMove}
-          >
-            <span className="bg-number">{service.s_no}</span>
+        {displayedServices.map((service, index) => {
+          const stackItems =
+            Array.isArray(service.stack) && service.stack.length > 0
+              ? service.stack
+              : service.languages || [];
 
-            <div className="service-body">
-              <h2>{service.s_name}</h2>
-              <p>{service.s_desc}</p>
-            </div>
+          const normalizedStack = stackItems
+            .map((entry) => (typeof entry === 'string' ? entry : entry?.name))
+            .filter(Boolean)
+            .slice(0, 4);
 
-            <div className="services-actions">
-              <a
-                href={service.repo_url || '#'}
-                target="_blank"
-                rel="noreferrer"
-                className="project-link"
-              >
-                <span>Repository</span>
-                <span className="arrow-circle">
-                  <img src={arrow_icon} alt="" />
-                </span>
-              </a>
+          return (
+            <article
+              key={service.repo_name || service.s_no || index}
+              className="services-format"
+              style={{ animationDelay: `${index * 0.07}s` }}
+              onMouseMove={handleMouseMove}
+            >
+              <span className="bg-number">{service.s_no}</span>
 
-              {service.live_url && (
+              <div className="service-body">
+                <h2>{service.s_name}</h2>
+                <p>{service.s_desc}</p>
+
+                <div className="service-meta">
+                  <span>★ {service.stars ?? 0}</span>
+                  {(service.commits ?? 0) > 0 && (
+                    <span>{service.commits} commits</span>
+                  )}
+                  {normalizedStack.map((label) => (
+                    <span key={label} className="lang-pill">
+                      {label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="services-actions">
                 <a
-                  href={service.live_url}
+                  href={service.repo_url || '#'}
                   target="_blank"
                   rel="noreferrer"
-                  className="project-link live-link"
+                  className="project-link"
                 >
-                  <span>Live Demo</span>
+                  <span>Repository</span>
                   <span className="arrow-circle">
                     <img src={arrow_icon} alt="" />
                   </span>
                 </a>
-              )}
-            </div>
-          </article>
-        ))}
+
+                {service.live_url?.trim() && (
+                  <a
+                    href={service.live_url.trim()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link live-link"
+                  >
+                    <span>Live Demo</span>
+                    <span className="arrow-circle">
+                      <img src={arrow_icon} alt="" />
+                    </span>
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       {Services_Data.length > 6 && (
@@ -77,6 +101,7 @@ const Services = () => {
           <img
             src={arrow_icon}
             alt=""
+            style={{ height: '15px', width: 'auto' }}
             className={showAll ? 'rotate-up' : 'rotate-down'}
           />
         </button>

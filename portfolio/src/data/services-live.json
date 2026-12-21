@@ -1,371 +1,253 @@
 {
-  "updatedAt": "2026-12-21T05:56:00.043Z",
+  "owner": "Ameen-K-Nejeeb",
+  "synced_at": "2026-12-21T07:31:04.614Z",
+  "count": 8,
+  "profile": {
+    "login": "Ameen-K-Nejeeb",
+    "total_public_repos": 41,
+    "started_year": 2023,
+    "years_learning_building": 4,
+    "years_label": "4+",
+    "active_years": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "total_contributions": 675,
+    "contribution_source": "github-graphql",
+    "contributions_by_year": [
+      {
+        "year": 2023,
+        "contributions": 7
+      },
+      {
+        "year": 2024,
+        "contributions": 174
+      },
+      {
+        "year": 2025,
+        "contributions": 272
+      },
+      {
+        "year": 2026,
+        "contributions": 222
+      }
+    ]
+  },
   "projects": [
     {
       "s_no": "01",
+      "repo_name": "FR-Website",
       "s_name": "FR Website",
-      "s_desc": "A full-stack travel and hospitality management platform designed to manage travel packages, hotel bookings, customer experiences, and role-based dashboards for users, staff, hotel staff, and administrators.",
+      "s_desc": "FRIDAY RETREATS is a full-stack travel and hospitality management platform designed to simplify travel bookings, hotel reservations, and customer experiences.  The platform connects travelers with curated travel packages and accommodation options while providing dedicated dashboards for customers",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/FR-Website",
       "live_url": "https://fridayretreats.com",
       "stars": 0,
       "forks": 0,
-      "commits": 0,
+      "watchers": 0,
+      "open_issues": 0,
+      "default_branch": "main",
       "pushed_at": "2026-09-17T11:14:43Z",
-      "topics": [],
+      "updated_at": "2026-09-20T03:17:02Z",
+      "created_at": "2026-09-11T16:37:00Z",
       "languages": [
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 97945
-        },
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 25943
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 17217
-        }
+        "HTML",
+        "Python",
+        "CSS"
+      ],
+      "topics": [],
+      "stack": [
+        "HTML",
+        "Python",
+        "CSS"
       ]
     },
     {
       "s_no": "02",
-      "s_name": "OLX Marketplace",
-      "s_desc": "An OLX-inspired marketplace application built with React.js and Firebase. Enables users to list products, browse available items, and manage buying and selling activities.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/OLX-Project-2",
-      "live_url": "https://olx-project-2-one.vercel.app/",
+      "repo_name": "OrnaStyle",
+      "s_name": "OrnaStyle",
+      "s_desc": "",
+      "repo_url": "https://github.com/Ameen-K-Nejeeb/OrnaStyle",
+      "live_url": null,
       "stars": 0,
       "forks": 0,
-      "commits": 0,
-      "pushed_at": "2026-09-20T04:20:11Z",
-      "topics": [],
+      "watchers": 0,
+      "open_issues": 0,
+      "default_branch": "main",
+      "pushed_at": "2026-10-25T16:42:39Z",
+      "updated_at": "2026-10-25T16:42:42Z",
+      "created_at": "2026-10-25T14:28:22Z",
       "languages": [
-        {
-          "name": "JavaScript",
-          "color": "#da7c25",
-          "size": 30898
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 17822
-        },
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 364
-        }
+        "HTML",
+        "Python"
+      ],
+      "topics": [],
+      "stack": [
+        "HTML",
+        "Python"
       ]
     },
     {
       "s_no": "03",
-      "s_name": "Blog App",
-      "s_desc": "A blog application built with React.js and Firebase, allowing users to create, read, update, and delete blog posts with authentication and a user-friendly interface.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/Blog-React-App",
-      "live_url": "https://blog-app-a70ab.web.app/",
+      "repo_name": "OLX-Project-2",
+      "s_name": "OLX Project 2",
+      "s_desc": "OLX Project 2 | React + Firebase  A full-stack OLX-inspired marketplace application built with React.js and Firebase, allowing users to buy and sell products through a simple and user-friendly platform.",
+      "repo_url": "https://github.com/Ameen-K-Nejeeb/OLX-Project-2",
+      "live_url": null,
       "stars": 0,
       "forks": 0,
-      "commits": 0,
-      "pushed_at": "2026-04-15T09:47:16Z",
-      "topics": [],
+      "watchers": 0,
+      "open_issues": 0,
+      "default_branch": "main",
+      "pushed_at": "2026-09-20T04:20:11Z",
+      "updated_at": "2026-09-20T04:27:39Z",
+      "created_at": "2026-06-16T06:55:52Z",
       "languages": [
-        {
-          "name": "JavaScript",
-          "color": "#da7c25",
-          "size": 36685
-        },
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 4976
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 4123
-        }
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      "topics": [],
+      "stack": [
+        "JavaScript",
+        "CSS",
+        "HTML"
       ]
     },
     {
       "s_no": "04",
-      "s_name": "LearnLoop",
-      "s_desc": "A social learning platform built with Python, Django, HTML, CSS, and JavaScript. Enables users to ask questions, communicate, and participate in collaborative learning.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/LearnLoop",
-      "live_url": "",
+      "repo_name": "The-Mist-Point",
+      "s_name": "The Mist Point",
+      "s_desc": "",
+      "repo_url": "https://github.com/Ameen-K-Nejeeb/The-Mist-Point",
+      "live_url": "https://the-mist-point.vercel.app",
       "stars": 0,
       "forks": 0,
-      "commits": 0,
-      "pushed_at": "2025-04-12T16:02:59Z",
-      "topics": [],
+      "watchers": 0,
+      "open_issues": 0,
+      "default_branch": "main",
+      "pushed_at": "2026-12-04T04:04:41Z",
+      "updated_at": "2026-12-03T11:43:21Z",
+      "created_at": "2026-12-02T13:04:58Z",
       "languages": [
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 34456
-        },
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 21614
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 19141
-        },
-        {
-          "name": "JavaScript",
-          "color": "#da7c25",
-          "size": 3057
-        }
+        "JavaScript",
+        "Python",
+        "CSS",
+        "HTML"
+      ],
+      "topics": [],
+      "stack": [
+        "JavaScript",
+        "Python",
+        "CSS",
+        "HTML"
       ]
     },
     {
       "s_no": "05",
-      "s_name": "Gym Management API",
-      "s_desc": "A backend-focused gym management system built with Python, Django, and Django REST Framework. Provides REST APIs for membership management, user authentication, payment tracking, and subscription management.",
+      "repo_name": "Gym_management_DRF",
+      "s_name": "Gym Management DRF",
+      "s_desc": "A backend-focused Gym Management System built with Python, Django, and Django REST Framework (DRF), designed to manage gym memberships, users, payments, and subscription tracking through secure REST APIs.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/Gym_management_DRF",
-      "live_url": "",
+      "live_url": null,
       "stars": 0,
       "forks": 0,
-      "commits": 0,
+      "watchers": 0,
+      "open_issues": 0,
+      "default_branch": "master",
       "pushed_at": "2026-07-26T14:09:00Z",
-      "topics": [],
+      "updated_at": "2026-09-20T04:41:11Z",
+      "created_at": "2026-07-25T07:29:55Z",
       "languages": [
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 24696
-        }
+        "Python"
+      ],
+      "topics": [],
+      "stack": [
+        "Python"
       ]
     },
     {
       "s_no": "06",
-      "s_name": "Django ToDo App",
-      "s_desc": "A full-stack Django task management application featuring user authentication, personalized task management, and a custom admin dashboard with user search and pagination.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/django-todo",
-      "live_url": "",
+      "repo_name": "Blog-React-App",
+      "s_name": "Blog React App",
+      "s_desc": "A full-stack blog application built with React and Django, allowing users to create, read, update, and delete blog posts with secure authentication and a user-friendly interface.",
+      "repo_url": "https://github.com/Ameen-K-Nejeeb/Blog-React-App",
+      "live_url": null,
       "stars": 0,
       "forks": 0,
-      "commits": 0,
-      "pushed_at": "2026-01-06T08:38:59Z",
-      "topics": [],
+      "watchers": 0,
+      "open_issues": 0,
+      "default_branch": "master",
+      "pushed_at": "2026-04-15T09:47:16Z",
+      "updated_at": "2026-09-20T03:35:03Z",
+      "created_at": "2026-04-13T13:11:49Z",
       "languages": [
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 10445803
-        },
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 153261
-        },
-        {
-          "name": "JavaScript",
-          "color": "#da7c25",
-          "size": 122276
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 92730
-        },
-        {
-          "name": "PowerShell",
-          "color": "#da7c25",
-          "size": 25697
-        },
-        {
-          "name": "Batchfile",
-          "color": "#da7c25",
-          "size": 1354
-        }
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "topics": [],
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS"
       ]
     },
     {
       "s_no": "07",
-      "s_name": "FlipZone",
-      "s_desc": "An e-commerce shopping cart application developed using Python, JavaScript, HTML, and CSS. Allows users to browse products, add items to their cart, and manage purchases.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/flipzone",
-      "live_url": "",
+      "repo_name": "LearnLoop",
+      "s_name": "LearnLoop",
+      "s_desc": "LearnLoop is a social learning platform built with Python Django , HTML , CSS and JavaScript. The application allows users to ask questions and chat with others, fostering an open learning environment where everyone can see and respond to messages. It promotes collaborative learning by enabling knowledge sharing through real-time interactions.",
+      "repo_url": "https://github.com/Ameen-K-Nejeeb/LearnLoop",
+      "live_url": null,
       "stars": 0,
       "forks": 0,
-      "commits": 0,
-      "pushed_at": "2025-01-09T17:15:42Z",
-      "topics": [],
+      "watchers": 1,
+      "open_issues": 0,
+      "default_branch": "master",
+      "pushed_at": "2025-04-12T16:02:59Z",
+      "updated_at": "2025-04-12T16:03:02Z",
+      "created_at": "2024-05-16T17:33:15Z",
       "languages": [
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 11513
-        }
+        "HTML",
+        "Python",
+        "CSS",
+        "JavaScript"
+      ],
+      "topics": [],
+      "stack": [
+        "HTML",
+        "Python",
+        "CSS",
+        "JavaScript"
       ]
     },
     {
       "s_no": "08",
-      "s_name": "Shopping Cart Application",
-      "s_desc": "A shopping cart application developed using Python, JavaScript, HTML, and CSS. Allows users to browse products, add items to their cart, and manage their shopping experience.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/shoping_cart",
-      "live_url": "",
-      "stars": 1,
-      "forks": 0,
-      "commits": 0,
-      "pushed_at": "2024-05-30T21:02:00Z",
-      "topics": [],
-      "languages": [
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 18311
-        },
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 11937
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 7983
-        }
-      ]
-    },
-    {
-      "s_no": "09",
-      "s_name": "ClipFution",
-      "s_desc": "A Netflix-inspired movie browsing application built with JavaScript, HTML, and CSS. Features movie posters, trailer previews, and an interactive user interface.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/ClipFusion",
-      "live_url": "",
-      "stars": 0,
-      "forks": 0,
-      "commits": 0,
-      "pushed_at": "2024-06-22T12:35:17Z",
-      "topics": [],
-      "languages": [
-        {
-          "name": "JavaScript",
-          "color": "#da7c25",
-          "size": 4378
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 1869
-        },
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 627
-        }
-      ]
-    },
-    {
-      "s_no": "10",
-      "s_name": "Quiz Application",
-      "s_desc": "An interactive quiz application built with Python, JavaScript, HTML, and CSS. Enables users to answer questions, track their performance, and view their final scores.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/quiz-application",
-      "live_url": "",
-      "stars": 0,
-      "forks": 0,
-      "commits": 0,
-      "pushed_at": "2024-08-26T06:08:03Z",
-      "topics": [],
-      "languages": [
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 7880
-        },
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 2538
-        },
-        {
-          "name": "JavaScript",
-          "color": "#da7c25",
-          "size": 1912
-        },
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 930
-        }
-      ]
-    },
-    {
-      "s_no": "11",
-      "s_name": "Personal Portfolio Website",
-      "s_desc": "A responsive portfolio website built with React.js to showcase technical skills, projects, achievements, and experience in web development and machine learning.",
+      "repo_name": "portfolio",
+      "s_name": "Portfolio",
+      "s_desc": "A dynamic personal portfolio website built with React. It showcases my skills, projects, and achievements in web development and machine learning. The website is designed to present a professional and interactive layout, providing visitors with a comprehensive view of my work and expertise.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/portfolio",
       "live_url": "https://ameenknejeeb.in",
       "stars": 0,
       "forks": 0,
-      "commits": 0,
-      "pushed_at": "2026-12-21T05:46:30Z",
-      "topics": [],
+      "watchers": 1,
+      "open_issues": 0,
+      "default_branch": "main",
+      "pushed_at": "2026-12-21T05:59:11Z",
+      "updated_at": "2026-12-21T06:19:44Z",
+      "created_at": "2024-09-17T07:21:46Z",
       "languages": [
-        {
-          "name": "CSS",
-          "color": "#da7c25",
-          "size": 26907
-        },
-        {
-          "name": "JavaScript",
-          "color": "#da7c25",
-          "size": 24711
-        },
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 888
-        }
-      ]
-    },
-    {
-      "s_no": "12",
-      "s_name": "ToDo App",
-      "s_desc": "A simple Todo App built with python. This application allows users to easily manage their tasks by adding, editing, and deleting them. It features task completion toggles and a clean, user-friendly interface for better task organization.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/ToDoApp",
-      "live_url": "",
-      "stars": 0,
-      "forks": 0,
-      "commits": 0,
-      "pushed_at": "2025-04-30T16:39:11Z",
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
       "topics": [],
-      "languages": [
-        {
-          "name": "Python",
-          "color": "#da7c25",
-          "size": 8211
-        },
-        {
-          "name": "HTML",
-          "color": "#da7c25",
-          "size": 2615
-        }
-      ]
-    },
-    {
-      "s_no": "13",
-      "s_name": "Java Swing Calculator",
-      "s_desc": "A simple GUI-based calculator built using Java Swing. This calculator supports basic arithmetic operations such as addition, subtraction, multiplication, and division.",
-      "repo_url": "https://github.com/Ameen-K-Nejeeb/JAVA-Calculator",
-      "live_url": "",
-      "stars": 1,
-      "forks": 1,
-      "commits": 0,
-      "pushed_at": "2026-01-30T18:35:47Z",
-      "topics": [],
-      "languages": [
-        {
-          "name": "Java",
-          "color": "#da7c25",
-          "size": 9451
-        }
+      "stack": [
+        "JavaScript",
+        "CSS",
+        "HTML"
       ]
     }
   ]
