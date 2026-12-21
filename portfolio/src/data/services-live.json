@@ -1,10 +1,10 @@
 {
   "owner": "Ameen-K-Nejeeb",
-  "synced_at": "2026-12-21T07:57:39.296Z",
-  "count": 9,
+  "synced_at": "2026-12-21T08:20:00.830Z",
+  "count": 10,
   "profile": {
     "login": "Ameen-K-Nejeeb",
-    "total_public_repos": 41,
+    "total_public_repos": 40,
     "started_year": 2023,
     "years_learning_building": 4,
     "years_label": "4+",
@@ -14,7 +14,7 @@
       2025,
       2026
     ],
-    "total_contributions": 677,
+    "total_contributions": 650,
     "contribution_source": "github-graphql",
     "contributions_by_year": [
       {
@@ -31,7 +31,7 @@
       },
       {
         "year": 2026,
-        "contributions": 224
+        "contributions": 197
       }
     ]
   },
@@ -67,7 +67,7 @@
       "s_no": "02",
       "repo_name": "OrnaStyle",
       "s_name": "OrnaStyle",
-      "s_desc": "",
+      "s_desc": "Full-stack multi-vendor e-commerce platform built with Django, PostgreSQL (Neon), and React. Features a Vendor Studio for product and variant management, Razorpay checkout, user order tracking, and profile reviews.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/OrnaStyle",
       "live_url": null,
       "stars": 0,
@@ -76,7 +76,7 @@
       "open_issues": 0,
       "default_branch": "main",
       "pushed_at": "2026-10-25T16:42:39Z",
-      "updated_at": "2026-10-25T16:42:42Z",
+      "updated_at": "2026-12-21T08:08:36Z",
       "created_at": "2026-10-25T14:28:22Z",
       "languages": [
         "HTML",
@@ -90,6 +90,35 @@
     },
     {
       "s_no": "03",
+      "repo_name": "e-commerce",
+      "s_name": "E Commerce",
+      "s_desc": "",
+      "repo_url": "https://github.com/Ameen-K-Nejeeb/e-commerce",
+      "live_url": null,
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0,
+      "open_issues": 0,
+      "default_branch": "main",
+      "pushed_at": "2026-11-14T10:52:50Z",
+      "updated_at": "2026-10-24T11:53:37Z",
+      "created_at": "2026-10-15T03:37:07Z",
+      "languages": [
+        "JavaScript",
+        "Python",
+        "CSS",
+        "HTML"
+      ],
+      "topics": [],
+      "stack": [
+        "JavaScript",
+        "Python",
+        "CSS",
+        "HTML"
+      ]
+    },
+    {
+      "s_no": "04",
       "repo_name": "OLX-Project-2",
       "s_name": "OLX Project 2",
       "s_desc": "OLX Project 2 | React + Firebase  A full-stack OLX-inspired marketplace application built with React.js and Firebase, allowing users to buy and sell products through a simple and user-friendly platform.",
@@ -116,7 +145,7 @@
       ]
     },
     {
-      "s_no": "04",
+      "s_no": "05",
       "repo_name": "The-Mist-Point",
       "s_name": "The Mist Point",
       "s_desc": "Custom full-stack Point-of-Sale (POS) and billing web app built for The Mist Point , featuring a React counter calculator, persistent live order settlement, Cash/UPI checkout, and a Django REST API backend.",
@@ -145,7 +174,7 @@
       ]
     },
     {
-      "s_no": "05",
+      "s_no": "06",
       "repo_name": "Gym_management_DRF",
       "s_name": "Gym Management DRF",
       "s_desc": "A backend-focused Gym Management System built with Python, Django, and Django REST Framework (DRF), designed to manage gym memberships, users, payments, and subscription tracking through secure REST APIs.",
@@ -168,7 +197,7 @@
       ]
     },
     {
-      "s_no": "06",
+      "s_no": "07",
       "repo_name": "Blog-React-App",
       "s_name": "Blog React App",
       "s_desc": "A full-stack blog application built with React and Django, allowing users to create, read, update, and delete blog posts with secure authentication and a user-friendly interface.",
@@ -195,7 +224,7 @@
       ]
     },
     {
-      "s_no": "07",
+      "s_no": "08",
       "repo_name": "LearnLoop",
       "s_name": "LearnLoop",
       "s_desc": "LearnLoop is a social learning platform built with Python Django , HTML , CSS and JavaScript. The application allows users to ask questions and chat with others, fostering an open learning environment where everyone can see and respond to messages. It promotes collaborative learning by enabling knowledge sharing through real-time interactions.",
@@ -224,7 +253,7 @@
       ]
     },
     {
-      "s_no": "08",
+      "s_no": "09",
       "repo_name": "portfolio",
       "s_name": "Portfolio",
       "s_desc": "A dynamic personal portfolio website built with React. It showcases my skills, projects, and achievements in web development and machine learning. The website is designed to present a professional and interactive layout, providing visitors with a comprehensive view of my work and expertise.",
@@ -235,7 +264,7 @@
       "watchers": 1,
       "open_issues": 0,
       "default_branch": "main",
-      "pushed_at": "2026-12-21T07:57:15Z",
+      "pushed_at": "2026-12-21T08:19:35Z",
       "updated_at": "2026-12-21T06:19:44Z",
       "created_at": "2024-09-17T07:21:46Z",
       "languages": [
@@ -251,10 +280,10 @@
       ]
     },
     {
-      "s_no": "09",
+      "s_no": "10",
       "repo_name": "OLX-Project",
       "s_name": "OLX Project",
-      "s_desc": "",
+      "s_desc": "OLX Market — a C2C classifieds marketplace built with React, Redux Toolkit, and Firebase for buying, selling, and managing product listings.",
       "repo_url": "https://github.com/Ameen-K-Nejeeb/OLX-Project",
       "live_url": null,
       "stars": 0,
@@ -263,7 +292,7 @@
       "open_issues": 0,
       "default_branch": "master",
       "pushed_at": "2026-05-05T08:16:30Z",
-      "updated_at": "2026-05-05T08:16:34Z",
+      "updated_at": "2026-12-21T08:06:49Z",
       "created_at": "2026-05-05T07:53:05Z",
       "languages": [
         "JavaScript",
