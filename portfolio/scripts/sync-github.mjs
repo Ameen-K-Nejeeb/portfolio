@@ -13,6 +13,7 @@ const REPO_NAMES = [
   "FR-Website",
   "OrnaStyle",
   "e-commerce",
+  "Friday_Retreats",
   "OLX-Project-2",
   "The-Mist-Point",
   "Gym_management_DRF",
