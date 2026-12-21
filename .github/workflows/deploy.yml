@@ -41,15 +41,21 @@ jobs:
       - name: Build Vite app
         run: npm run build
 
-      - name: Ensure CNAME in dist
+      - name: Ensure CNAME in portfolio/dist
         run: |
-          if [ -f public/CNAME ]; then cp public/CNAME dist/CNAME; fi
-          if [ -f portfolio/public/CNAME ]; then cp portfolio/public/CNAME dist/CNAME; fi
+          mkdir -p portfolio/dist
+          if [ -f portfolio/public/CNAME ]; then
+            cp portfolio/public/CNAME portfolio/dist/CNAME
+          elif [ -f public/CNAME ]; then
+            cp public/CNAME portfolio/dist/CNAME
+          elif [ -f CNAME ]; then
+            cp CNAME portfolio/dist/CNAME
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: portfolio/dist
 
   deploy:
     needs: build
