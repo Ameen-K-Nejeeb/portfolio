@@ -12,6 +12,7 @@ const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || "";
 const REPO_NAMES = [
   "FR-Website",
   "OrnaStyle",
+  "e-commerce",
   "OLX-Project-2",
   "The-Mist-Point",
   "Gym_management_DRF",
