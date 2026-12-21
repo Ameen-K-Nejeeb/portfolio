@@ -23,10 +23,21 @@ const REPO_NAMES = [
   "OLX-Project",
 ];
 
+// Optional metadata for private repos so cards still render without a clickable repo link
+const PRIVATE_REPO_OVERRIDES = {
+  // "Friday_Retreats": {
+  //   s_name: "Friday Retreats",
+  //   s_desc: "Role-based hospitality and retreat booking platform.",
+  //   live_url: "https://fridayretreats.com",
+  //   stack: ["Django", "DRF", "React", "PostgreSQL"],
+  // },
+};
+
 // Optional custom Live Demo URLs keyed by exact GitHub repo name
 const LIVE_URL_OVERRIDES = {
   "FR-Website": "https://fridayretreats.com",
-  portfolio: "https://ameenknejeeb.in",
+  "portfolio": "https://ameenknejeeb.in",
+  "The-Mist-Point": "https://the-mist-point.vercel.app",
 };
 
 const CONTRIBUTION_YEARS = [2023, 2024, 2025, 2026];
@@ -41,7 +52,9 @@ async function ghJson(url) {
   const res = await fetch(url, { headers });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    throw new Error(`GitHub API ${res.status} for ${url}: ${body.slice(0, 200)}`);
+    const err = new Error(`GitHub API ${res.status} for ${url}: ${body.slice(0, 200)}`);
+    err.status = res.status;
+    throw err;
   }
   return res.json();
 }
@@ -113,7 +126,7 @@ async function fetchContributionYears(login, repos, ghToken) {
     }
   }
 
-  // Fallback when GraphQL isn't available: count repos created/pushed in each year
+  // Fallback when GraphQL isn't available: count repos created in each year
   if (!graphqlWorked) {
     for (const year of yearsToCheck) {
       byYear[year] = 0;
@@ -142,7 +155,10 @@ async function fetchContributionYears(login, repos, ghToken) {
       ? Math.min(...activeYears)
       : yearsToCheck[0] ?? nowYear;
 
-  const yearsCount = Math.max(1, activeYears.length || nowYear - startedYear + 1);
+  const yearsCount = Math.max(
+    4,
+    activeYears.length || nowYear - startedYear + 1
+  );
   const totalContributions = contributionYears.reduce(
     (sum, entry) => sum + entry.contributions,
     0
@@ -161,43 +177,89 @@ async function fetchContributionYears(login, repos, ghToken) {
 
 async function sync() {
   const projects = [];
+  const allNames = [...new Set([...REPO_NAMES, ...Object.keys(PRIVATE_REPO_OVERRIDES)])];
 
-  for (const raw of REPO_NAMES) {
+  for (const raw of allNames) {
     const rawName = String(raw || "").trim();
     if (!rawName) continue;
 
+    const privateOverride = PRIVATE_REPO_OVERRIDES[rawName] || null;
     let repo;
+
     try {
       repo = await ghJson(
         `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(rawName)}`
       );
     } catch (err) {
+      if (privateOverride) {
+        const stack = Array.isArray(privateOverride.stack)
+          ? privateOverride.stack
+          : [];
+        const liveUrl = normalizeUrl(
+          LIVE_URL_OVERRIDES[rawName] || privateOverride.live_url
+        );
+
+        projects.push({
+          s_no: String(projects.length + 1).padStart(2, "0"),
+          repo_name: rawName,
+          s_name: privateOverride.s_name || formatTitle(rawName),
+          s_desc: privateOverride.s_desc || "",
+          repo_url: null,
+          live_url: liveUrl,
+          is_private: true,
+          stars: 0,
+          forks: 0,
+          watchers: 0,
+          open_issues: 0,
+          default_branch: "main",
+          pushed_at: "",
+          updated_at: "",
+          created_at: "",
+          languages: stack,
+          topics: [],
+          stack,
+        });
+        continue;
+      }
+
       console.warn(`[sync-github] Skipping "${rawName}": ${err.message}`);
       continue;
     }
 
+    const isPrivate = Boolean(repo.private || privateOverride);
+
     let languages = [];
-    if (repo.languages_url) {
+    if (!isPrivate && repo.languages_url) {
       try {
         const langMap = await ghJson(repo.languages_url);
         languages = Object.keys(langMap || {});
       } catch {
         languages = repo.language ? [repo.language] : [];
       }
+    } else if (repo.language) {
+      languages = [repo.language];
     }
 
     const topics = Array.isArray(repo.topics) ? repo.topics : [];
-    const stack = [...new Set([...languages, ...topics])];
+    const stack = [
+      ...new Set([
+        ...(privateOverride?.stack || []),
+        ...languages,
+        ...topics,
+      ]),
+    ];
+
     const overrideUrl = LIVE_URL_OVERRIDES[repo.name] ?? LIVE_URL_OVERRIDES[rawName];
     const liveUrl = normalizeUrl(overrideUrl || repo.homepage);
 
     projects.push({
       s_no: String(projects.length + 1).padStart(2, "0"),
       repo_name: repo.name,
-      s_name: formatTitle(repo.name),
-      s_desc: repo.description || "",
-      repo_url: repo.html_url,
+      s_name: privateOverride?.s_name || formatTitle(repo.name),
+      s_desc: repo.description || privateOverride?.s_desc || "",
+      repo_url: isPrivate ? null : repo.html_url,
       live_url: liveUrl,
+      is_private: isPrivate,
       stars: repo.stargazers_count ?? 0,
       forks: repo.forks_count ?? 0,
       watchers: repo.subscribers_count ?? repo.watchers_count ?? 0,
