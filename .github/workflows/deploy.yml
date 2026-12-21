@@ -34,9 +34,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           GITHUB_LOGIN: Ameen-K-Nejeeb
           USE_GITHUB_DESC: "false"
-        run: |
-          node portfolio/scripts/sync-github.mjs
-          node portfolio/scripts/sync-services.mjs
+        run: node portfolio/scripts/sync-github.mjs
 
       - name: Install dependencies
         run: npm ci
