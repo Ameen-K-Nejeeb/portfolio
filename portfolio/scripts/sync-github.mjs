@@ -18,6 +18,7 @@ const REPO_NAMES = [
   "Blog-React-App",
   "LearnLoop",
   "portfolio",
+  "OLX-Project",
 ];
 
 // Optional custom Live Demo URLs keyed by exact GitHub repo name
