@@ -1,162 +1,80 @@
-.services {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 100px 6%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 64px;
-}
+/* ==========================================
+   GITHUB LIVE METADATA ROW & STACK PILLS
+   ========================================== */
 
-.services-container {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 24px;
-}
-
-.services-format {
-  --mx: 50%;
-  --my: 50%;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  padding: 34px 30px;
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(380px circle at var(--mx) var(--my), rgba(185, 35, 225, 0.14), transparent 45%),
-    var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-  opacity: 0;
-  animation: fadeInUp 0.7s var(--ease-luxury) forwards;
-  transition: transform 0.35s var(--ease-luxury), border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.services-format:hover {
-  transform: translateY(-6px);
-  border-color: var(--border-hover);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
-}
-
-.bg-number {
-  position: absolute;
-  top: -18px;
-  right: 16px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 112px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.03);
-  pointer-events: none;
-  user-select: none;
-  transition: transform 0.45s var(--ease-luxury), color 0.45s ease;
-}
-
-.services-format:hover .bg-number {
-  color: rgba(218, 124, 37, 0.08);
-  transform: translate(-6px, 6px);
-}
-
-.service-body h2 {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-  transition: color 0.3s ease;
-}
-
-.services-format:hover .service-body h2 {
-  background: var(--gradient-text);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.service-body p {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-.services-actions {
+.service-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.02em;
 }
 
-.project-link {
+.service-meta > span:not(.lang-pill) {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-  transition: color 0.25s ease;
-}
-
-.project-link:hover {
-  color: #f3a652;
-}
-
-.project-link.live-link:hover {
-  color: #d370f5;
-}
-
-.arrow-circle {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  transition: background 0.3s ease, transform 0.3s var(--ease-luxury);
-}
-
-.arrow-circle img {
-  width: 13px;
-}
-
-.project-link:hover .arrow-circle {
-  background: var(--gradient-brand);
-  transform: translateX(4px);
-}
-
-.myproject-showmore {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 36px;
+  gap: 4px;
+  padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: var(--bg-glass);
-  color: var(--text-primary);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-luxury);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.myproject-showmore:hover {
-  background: #ffffff;
-  color: #0a0a0f;
-  transform: translateY(-2px);
+/* Language / Stack Pills */
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    background-color 0.25s ease, color 0.25s ease;
 }
 
-.myproject-showmore:hover img {
-  filter: invert(1);
+/* Subtle obsidian glow on card hover */
+.services-format:hover .service-meta {
+  border-top-color: rgba(255, 255, 255, 0.16);
 }
 
-.rotate-up {
-  transform: rotate(-90deg);
-  transition: transform 0.3s ease;
+.services-format:hover .lang-pill {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.rotate-down {
-  transform: rotate(90deg);
-  transition: transform 0.3s ease;
+.lang-pill:hover {
+  transform: translateY(-1px);
+  color: #ffffff;
+  border-color: rgba(218, 124, 37, 0.55);
+  background: rgba(218, 124, 37, 0.12);
+}
+
+/* Keep spacing tight on mobile */
+@media (max-width: 768px) {
+  .service-meta {
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    font-size: 0.74rem;
+  }
+
+  .lang-pill,
+  .service-meta > span:not(.lang-pill) {
+    padding: 3px 9px;
+  }
 }
